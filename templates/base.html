@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="view-transition" content="same-origin">
+    <title>{% block title %}Gain For Life{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header class="site-header">
+        <div class="container nav-shell">
+            <nav class="nav">
+                <a class="brand" href="{{ url_for('home') }}">
+                    <span class="brand-icon"><i class="fa-solid fa-cross"></i></span>
+                    <span class="brand-icon"><i class="fa-solid fa-dumbbell"></i></span>
+                    <span>Gain for Life</span>
+                </a>
+                <form class="top-search" action="{% block search_action %}{{ url_for('search') }}{% endblock %}" method="get">
+                    <input type="text" name="q" value="{{ q or '' }}" placeholder="{% block search_placeholder %}Search...{% endblock %}">
+                </form>
+                <div class="links">
+                    {% if active_page == 'register' %}
+                        <a class="active" href="{{ url_for('register') }}">Register</a>
+                    {% else %}
+                        <a class="{% if active_page == 'login' %}active{% endif %}" href="{{ url_for('login') }}">Log In</a>
+                    {% endif %}
+                    <a class="{% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+                    <a class="{% if active_page == 'workouts' %}active{% endif %}" href="{{ url_for('workouts') }}">Workouts</a>
+                    <a class="{% if active_page == 'nutrition' %}active{% endif %}" href="{{ url_for('nutrition') }}">Nutrition</a>
+                    <a class="{% if active_page == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-wrap">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Home | Gain For Life{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block search_placeholder %}Search{% endblock %}
+{% block search_action %}{{ url_for('search') }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>BE A HEALTHIER BEING</h1>
+    <p class="verse">1 Corinthians 6:19-20</p>
+    <p>
+        <span class="text-highlight">Do you not know that your bodies are temples of the Holy Spirit, who is in you, whom you have received from God? You are not your own; you were bought at a price. Therefore honor God with your bodies.</span>
+    </p>
+    <p class="tagline">
+        <span class="tagline-highlight">Train with purpose, stay consistent, and build the life you prayed for - Dont stop hanggat di ka pa masarap.</span>
+    </p>
+</section>
+{% endblock %}

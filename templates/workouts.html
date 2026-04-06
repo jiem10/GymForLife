@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Workouts | Gain For Life{% endblock %}
+{% block body_class %}workouts-page{% endblock %}
+{% block search_placeholder %}Search Workout{% endblock %}
+{% block search_action %}{{ url_for('workouts') }}{% endblock %}
+
+{% block content %}
+<div class="workout-layout">
+    <div class="workout-panel full-width">
+        <h1>WORKOUT</h1>
+        <div class="workout-list">
+            {% for move in moves %}
+            <div class="workout-item">
+                <div class="move-icon">
+                    <i class="fa-solid {{ move.icon }}"></i>
+                </div>
+                <div>
+                    <h3>{{ move.name }}</h3>
+                    <p>{{ move.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

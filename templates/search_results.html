@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Search | Gain For Life{% endblock %}
+{% block body_class %}workouts-page{% endblock %}
+{% block search_placeholder %}Search Workout, Food, Muscle{% endblock %}
+
+{% block content %}
+<div class="login-container" style="min-height: auto; margin-bottom: 2rem; margin-top: 2rem;">
+    <div class="login-card" style="max-width: 800px; width: 100%; padding: 1.5rem 2rem; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 1.8rem;"><i class="fa-solid fa-magnifying-glass" style="color: var(--orange);"></i> Search Results</h1>
+        <p style="color: #9ca3af; margin-top: 0.5rem; margin-bottom: 0;">Showing matches for <strong>"{{ q }}"</strong></p>
+    </div>
+</div>
+
+<div class="workout-layout">
+    <div class="workout-panel">
+        <h1>WORKOUT MATCHES</h1>
+        <div class="workout-list">
+            {% for move in workout_hits %}
+            <div class="workout-item">
+                <div class="move-icon">
+                    <i class="fa-solid {{ move.icon }}"></i>
+                </div>
+                <div>
+                    <h3>{{ move.name }}</h3>
+                    <p>{{ move.desc }}</p>
+                    <p style="font-size: 0.8rem; color: #555; margin-top: 0.3rem;"><strong>Target:</strong> {{ move.target }}</p>
+                </div>
+            </div>
+            {% else %}
+            <div style="padding: 1rem; text-align: center; font-weight: bold; color: #444;">
+                <p>No workout matches found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="target-panel">
+        <h1 style="background: rgba(46, 204, 113, 0.9);">NUTRITION MATCHES</h1>
+        <div class="workout-list" style="background: rgba(255, 255, 255, 0.95); min-height: 100%;">
+            {% for group in nutrition_hits %}
+            <div style="margin-bottom: 1.5rem; padding: 0 1rem;">
+                <h3 style="color: #27ae60; text-transform: uppercase; border-bottom: 2px solid #ddd; padding-bottom: 0.3rem;"><i class="fa-solid fa-bowl-food" style="margin-right: 0.5rem;"></i> {{ group.group }}</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+                    {% for food in group.foods %}
+                        <span style="background: #eee; padding: 0.3rem 0.6rem; border-radius: 4px; font-weight: bold; font-size: 0.9rem;">{{ food }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <div style="padding: 1rem; text-align: center; font-weight: bold; color: #444;">
+                <p>No nutrition matches found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Nutrition | Gain For Life{% endblock %}
+{% block body_class %}nutrition-page{% endblock %}
+{% block search_placeholder %}Search Workout Meal{% endblock %}
+{% block search_action %}{{ url_for('nutrition') }}{% endblock %}
+
+{% block content %}
+<div class="nutrition-container">
+    <div class="nutrition-info">
+        <h1>PROTEIN</h1>
+        <p>The most important macronutrient for building muscle. Look for foods high in essential amino acids and leucine, which help build new muscle and prevent your body from using existing muscle for fuel. Good sources of protein include lean meats and fish, eggs, Greek yogurt, and protein shakes.</p>
+    </div>
+    <div class="nutrition-grid">
+        {% for info in groups %}
+        <div class="nutrition-col">
+            <h2>{{ info.group }}</h2>
+            {% for food in info.foods %}
+            <div class="nutrition-item">
+                {% if info.group == 'Protein' %}
+                <i class="fa-solid fa-drumstick-bite"></i>
+                {% elif info.group == 'Carbs' %}
+                <i class="fa-solid fa-wheat-awn"></i>
+                {% else %}
+                <i class="fa-solid fa-seedling"></i>
+                {% endif %}
+                <span>{{ food }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
